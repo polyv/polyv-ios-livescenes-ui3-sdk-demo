@@ -1,0 +1,23 @@
+//
+//  PLVLSConvertStatusRequester.h
+//  PLVCloudClassStreamerSDK
+//
+//  Created by MissYasiky on 2020/4/10.
+//  Copyright © 2020 PLV. All rights reserved.
+//
+
+#import <Foundation/Foundation.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+@class PLVRoomData;
+
+/// 文件转码状态轮询请求类
+@interface PLVDocumentConvertRequester : NSObject
+
+/// 初始化
+- (instancetype)initWithRoomData:(PLVRoomData *)roomData;
+
+@end
+
+NS_ASSUME_NONNULL_END

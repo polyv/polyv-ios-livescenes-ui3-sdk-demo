@@ -1,0 +1,2 @@
+// Local overrides apply to both the app and the screen sharing extension.
+#include? "Signing.local.xcconfig"

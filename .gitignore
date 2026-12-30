@@ -1,0 +1,12 @@
+.DS_Store
+xcuserdata/
+*.xcuserstate
+Pods/
+DerivedData/
+build/
+*.ipa
+*.xcarchive
+*.mobileprovision
+*.p12
+*.log
+/Config/Signing.local.xcconfig

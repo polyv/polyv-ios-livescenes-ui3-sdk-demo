@@ -1,0 +1,12 @@
+/*
+  InfoPlist.strings
+  PolyvLiveScenesDemo
+
+  Created by Sakya on 2023/9/13.
+  Copyright © 2023 PLV. All rights reserved.
+*/
+
+NSCameraUsageDescription = "請允許我們訪問您的攝像頭，以便您使用連麥、拍照功能";
+NSMicrophoneUsageDescription = "請允許我們訪問您的麥克風，以便您使用連麥功能";
+NSPhotoLibraryAddUsageDescription = "請允許我們訪問您的相冊，以便您保存圖片到相冊中";
+NSPhotoLibraryUsageDescription = "請允許我們訪問您的相冊，以便您使用發送圖片消息、保存圖片到相冊的功能";

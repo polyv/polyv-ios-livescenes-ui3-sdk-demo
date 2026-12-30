@@ -1,0 +1,64 @@
+name: PolyvLiveScenesDemo
+options:
+  developmentLanguage: zh-Hans
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "15.0"
+configFiles:
+  Debug: Config/Signing.xcconfig
+  Release: Config/Signing.xcconfig
+settings:
+  base:
+    DEMO_BUNDLE_ID: cn.plv.PolyvLiveScenesDemo.UI3
+    SCREEN_SHARE_GROUP: group.$(DEMO_BUNDLE_ID).ScreenShare
+    MARKETING_VERSION: 1.45.0
+    CURRENT_PROJECT_VERSION: 1
+    CODE_SIGN_STYLE: Automatic
+    TARGETED_DEVICE_FAMILY: "1,2"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  PolyvLiveScenesDemo:
+    type: application
+    platform: iOS
+    sources:
+      - path: PolyvLiveScenesDemo
+        excludes:
+          - PLVScreenShareExtension
+          - Supporting Files/PolyvLiveScenesDemo-Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DEMO_BUNDLE_ID)
+        INFOPLIST_FILE: PolyvLiveScenesDemo/Supporting Files/PolyvLiveScenesDemo-Info.plist
+        CODE_SIGN_ENTITLEMENTS: PolyvLiveScenesDemo/Supporting Files/PLVLiveScenesDemo.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks
+        OTHER_LDFLAGS: $(inherited) -ObjC
+    dependencies:
+      - target: PLVScreenShareExtension
+        embed: true
+  PLVScreenShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: PolyvLiveScenesDemo/PLVScreenShareExtension
+      - path: PolyvLiveScenesDemo/PLVLiveCommonModule/GeneralUI/PLVBroadcastLauncher/PLVBroadcastNotificationsManager.m
+      - path: PolyvLiveScenesDemo/PLVLiveCommonModule/Modules/MultiLanguage/Resource/PLVCMLocalizable.bundle
+        type: file
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(DEMO_BUNDLE_ID).PLVScreenShareExtension
+        INFOPLIST_FILE: PolyvLiveScenesDemo/PLVScreenShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: PolyvLiveScenesDemo/PLVScreenShareExtension/PLVScreenShareExtension.entitlements
+        LD_RUNPATH_SEARCH_PATHS: $(inherited) @executable_path/Frameworks @executable_path/../../Frameworks
+    dependencies:
+      - sdk: ReplayKit.framework
+      - sdk: CoreMedia.framework
+schemes:
+  PolyvLiveScenesDemo:
+    build:
+      targets:
+        PolyvLiveScenesDemo: all
+    run:
+      config: Debug
+    archive:
+      config: Release
